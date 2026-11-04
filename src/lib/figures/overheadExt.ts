@@ -34,6 +34,18 @@ interface Setup {
   elbow: [number, number];
   pulley: V3;
   kind: 'rope' | 'bar';
+  /** Stance; STANCE when left out. */
+  stance?: Stance;
+}
+
+interface Stance {
+  /** Hip joints above the floor. */
+  floor: number;
+  /** Front (left) and back (right) ankle, ahead of the hips. */
+  front: number;
+  back: number;
+  /** Back heel raised off the floor, degrees of foot pitch about the toes. 0 is flat. */
+  backHeel: number;
 }
 
 /*
@@ -44,7 +56,7 @@ const SCAP = { x: 2, y: -5, z: 1, rot: 40 };
 const SHOULDER_X = DIM.shoulder[0] + SCAP.x;
 
 /*
- * Stance, shared by both figures: hip joints 90 above the floor, the front
+ * Stance for the low figure: hip joints 90 above the floor, the front
  * (left) ankle 15 ahead of the hips and the back (right) ankle 22 behind.
  * Measured: the back knee bends 6 degrees with the heel flat and the back
  * shin 18 degrees forward of vertical; the front shin is within 2 degrees of
@@ -55,9 +67,8 @@ const SHOULDER_X = DIM.shoulder[0] + SCAP.x;
  * knee further, 25 to 45. Floor 90 with the back ankle 26 behind straightens
  * the back leg fully and the foot misses the floor.
  */
-const FLOOR = 90;
-const FRONT = 15;
-const BACK = -22;
+const STANCE: Stance = { floor: 90, front: 15, back: -22, backHeel: 0 };
+const FLOOR = STANCE.floor;
 
 function extension(s: Setup, views: FigureDef['views']): FigureDef {
   // Upper arm, right side, in the upper torso frame: armElev forward and up
@@ -81,10 +92,19 @@ function extension(s: Setup, views: FigureDef['views']): FigureDef {
     const psi = th + Math.acos(Math.max(-1, Math.min(1, (Math.cos(e) - ux * c) / (k * m))));
     return [c, m * Math.cos(psi), m * Math.sin(psi)];
   };
-  const foot = (x: number, z: number) => ({
-    foot: { heel: [x, FLOOR, z - DIM.heel] as V3, dir: [0, 0, 1] as V3 },
-    pole: [0, 0, 1] as V3,
-  });
+  const st = s.stance ?? STANCE;
+  // A raised heel pivots the foot about the toe, so the toe stays on the floor
+  // at the same distance ahead of where a flat foot's would be.
+  const foot = (x: number, z: number, lift = 0) => {
+    const a = rad(lift);
+    const dir: V3 = [0, Math.sin(a), Math.cos(a)];
+    const len = DIM.heel + DIM.toe;
+    const toeZ = z + DIM.toe;
+    return {
+      foot: { heel: [x, st.floor - len * Math.sin(a), toeZ - len * Math.cos(a)] as V3, dir, up: [0, -Math.cos(a), Math.sin(a)] as V3 },
+      pole: [0, 0, 1] as V3,
+    };
+  };
   const grip = (b: Body) =>
     s.kind === 'rope' ? rope(b.j.handR, b.j.handL, s.pulley) : bar('straight', b.j.handR, b.j.handL, { toward: s.pulley });
   return {
@@ -98,13 +118,13 @@ function extension(s: Setup, views: FigureDef['views']): FigureDef {
         armR: { dirs: [u, f] },
         armL: { dirs: [mx(u), mx(f)] },
         // Left foot forward, right foot back.
-        legR: foot(DIM.hipHalf, BACK),
-        legL: foot(-DIM.hipHalf, FRONT),
+        legR: foot(DIM.hipHalf, st.back, st.backHeel),
+        legL: foot(-DIM.hipHalf, st.front),
       };
     },
     equipment: (b) => {
       const g = grip(b);
-      return [floor(FLOOR), pulley(s.pulley), cable(s.pulley, g.attach), ...g.prims];
+      return [floor(st.floor), pulley(s.pulley), cable(s.pulley, g.attach), ...g.prims];
     },
     check: {
       muscles: [
@@ -127,21 +147,49 @@ function extension(s: Setup, views: FigureDef['views']): FigureDef {
         { joint: 'elbowL', end: 'handL' },
       ],
       contacts: (b) => [
-        { name: 'heelR on floor', gap: b.j.heelR[1] - FLOOR },
-        { name: 'toeR on floor', gap: b.j.toeR[1] - FLOOR },
-        { name: 'heelL on floor', gap: b.j.heelL[1] - FLOOR },
-        { name: 'toeL on floor', gap: b.j.toeL[1] - FLOOR },
+        ...(st.backHeel ? [] : [{ name: 'heelR on floor', gap: b.j.heelR[1] - st.floor }]),
+        { name: 'toeR on floor', gap: b.j.toeR[1] - st.floor },
+        { name: 'heelL on floor', gap: b.j.heelL[1] - st.floor },
+        { name: 'toeL on floor', gap: b.j.toeL[1] - st.floor },
       ],
     },
   };
 }
 
 /*
- * High: a rope, the pulley 165 off the floor, about eye level for the 178 cm
- * person standing upright, and 100 behind the hips, so the back heel is 74
- * in front of it. A 65 degree hinge points the upper arms forward and 15
- * degrees above level (measured 14.8), and puts the head's center 119 off
- * the floor, 46 below the pulley.
+ * High stance: a long split, the front ankle 40 ahead of the hips and the
+ * back ankle 60 behind, the back heel raised 25 degrees on the ball of the
+ * foot, and the hips 80 off the floor. Measured: the back knee straight, the
+ * front knee bent 29.
+ *
+ * It is long because the cable pulls the person backward, more as the weight
+ * goes up, while the 65 degree hinge puts the body's weight well forward.
+ * Where the ground has to push, against the feet's span front to back, for a
+ * 175 lb person (Dempster segment masses) at the stretch, as room behind it /
+ * room ahead of it, with no load, 20, 40, 70 and 90 lb on the rope:
+ *
+ *   this stance, feet 106 long:        73/33  58/48  43/63  18/88   0/106
+ *   the low figure's, feet 59 long:    52/7   36/23  19/40  -8/67  -27/86
+ *   front 30, back 45, floor 82:       60/21  45/36  29/52   3/78  -14/95
+ *   front 35, back 55, floor 82:       69/27  54/42  38/58  12/84   -5/101
+ *
+ * Mid-rep, where the rope is highest, this stance's room behind runs out at
+ * about 85 lb (14 at 70, -4 at 90) and the low figure's at about 55. The
+ * short stance tipped forward with no load and backward past about 55 lb,
+ * which made the set a balancing act. Shorter long stances bent the back knee
+ * 20 to 40 degrees, a held lunge; 65 behind left the back foot unable to reach
+ * the floor.
+ */
+const HIGH_STANCE: Stance = { floor: 80, front: 40, back: -60, backHeel: 25 };
+
+/*
+ * High: a rope, the pulley 155 off the floor, about chin height for the 178 cm
+ * person standing upright, 75 above the hips, and 100 behind the hips, so the
+ * back toes are 58 in front of it. A 65 degree hinge points the upper arms
+ * forward and 15 degrees above level (measured 14.8), and puts the head's
+ * center 109 off the floor, 46 below the pulley. The pulley is placed against
+ * the hips, so the leverage below holds for either stance; it was 165 off the
+ * floor with the hips at 90.
  *
  * At the stretch the forearms point back and 23 degrees up, and the cable
  * rises 11 degrees from the rope toward the pulley, so it runs close to the
@@ -152,8 +200,8 @@ function extension(s: Setup, views: FigureDef['views']): FigureDef {
  *   as drawn: 18 / 87 / 39 (8.3 clear)
  *   lean 55: 7 / 86 / 46 (12.0)   60: 13 / 87 / 42 (10.2)
  *        70: 23 / 87 / 35 (6.4)
- *   pulley 200 off the floor: 0 / 85 / 50 (14.7)   180: 10 / 87 / 44 (11.2)
- *          150: 26 / 87 / 33 (5.3)   140: 31 / 86 / 29 (3.2)
+ *   pulley 190 off the floor: 0 / 85 / 50 (14.7)   170: 10 / 87 / 44 (11.2)
+ *          140: 26 / 87 / 33 (5.3)   130: 31 / 86 / 29 (3.2)
  *   hips 70 in front of the pulley: 14 / 87 / 41   130: 20 / 87 / 37
  *   hands 20 apart at the stretch: 13 / 94 / 41 (forearms 4.7 from the head)
  *
@@ -166,7 +214,7 @@ function extension(s: Setup, views: FigureDef['views']): FigureDef {
  * beside the head and the strands pull partly inward on the hands, which the
  * share leaves out and the sine (48 at the stretch) counts.
  */
-const HIGH_PULLEY: V3 = [0, FLOOR - 165, -100];
+const HIGH_PULLEY: V3 = [0, HIGH_STANCE.floor - 155, -100];
 
 /*
  * Low: a short straight bar with the hands 26 apart, the pulley 15 off the
@@ -217,6 +265,7 @@ export const group: Group = {
         elbow: [140, 4],
         pulley: HIGH_PULLEY,
         kind: 'rope',
+        stance: HIGH_STANCE,
       },
       // Side: the lean, the cable over the head, the forearms' arc. Top:
       // elbow width and the hands coming out from behind the head. With the
@@ -244,10 +293,11 @@ export const group: Group = {
     overheadExtHigh: {
       reach: 'Elbows fully bent with your hands behind your head and your upper arms beside your ears, pointing forward.',
       points: [
-        ['Setup', 'Set the pulley at about your eye level and clip a rope to it. Face away with your hips about one and a half steps in front of it, feet staggered, and lean forward about 65 degrees from the hips with your back flat. Your upper arms point forward beside your head, a little above level.'],
+        ['Setup', 'Set the pulley at about chin height and clip a rope to it. Face away with your hips about one and a half steps in front of it. Your upper arms point forward beside your head, a little above level.'],
+        ['Stance', 'Take a long split stance, with your feet about one and a half steps apart front to back. Bend your front knee about 30 degrees and keep your back leg straight, up on the ball of the foot. Lean forward about 65 degrees from the hips with your back flat. The cable pulls you backward, and more so as the weight goes up. The long stance keeps you balanced up to about 85 lb on the rope.'],
         ['Stretch', 'Bend your elbows fully so your hands go behind your head. The long head of the triceps is longest with the arm raised and the elbow fully bent. Maeo and colleagues found more triceps growth from overhead extensions than from pushdowns.'],
         ['Extend', 'Straighten your elbows, moving only at the elbows. Keep your upper arms still and your elbows a little narrower than your shoulders.'],
-        ['Pulley', 'Keep the pulley at about eye level. Higher, the cable lines up with your forearms at the stretch and stops loading it.'],
+        ['Pulley', 'Keep the pulley at about chin height. Higher, the cable lines up with your forearms at the stretch and stops loading it.'],
         ['Avoid', 'Pulling your elbows down to help, which lowers your upper arms and shortens the long head.'],
       ],
     },
