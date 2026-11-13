@@ -30,6 +30,12 @@ export interface SetEntry {
   done: boolean;
   autoWeight?: boolean; // weight was filled from the placeholder on Done
   autoReps?: boolean;   // reps were filled from the placeholder on Done
+  /**
+   * Done, but the form slipped to finish it: a shorter stretch, a skipped
+   * pause, a bounce. Marked so history shows the set wasn't clean and it isn't
+   * read as one to build from.
+   */
+  compromised?: boolean;
 }
 
 export interface LoggedExercise {

@@ -7,6 +7,8 @@
   --muted: #8a93a3;
   --accent: #2dd4bf;
   --accent-dim: #0f3b35;
+  /* Goldenrod: a set done with compromised form. */
+  --caution: #daa520;
   --danger: #ef4444;
   --radius: 14px;
   color-scheme: dark;
@@ -801,6 +803,15 @@ body {
   opacity: 1;
   color: #03231f;
 }
+.check.on.compromised {
+  background: var(--caution);
+  border-color: var(--caution);
+  color: #2b1f00;
+}
+.set-row.done.compromised input {
+  border-color: var(--caution);
+  color: var(--caution);
+}
 .set-remove {
   background: none;
   border: none;
@@ -1028,6 +1039,10 @@ body {
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
+}
+.history-set.compromised {
+  border-color: var(--caution);
+  color: var(--caution);
 }
 .set-edit {
   margin: 12px 0 16px;

@@ -364,7 +364,7 @@ function ExerciseHistoryModal({
                 </div>
                 <div className="history-sets">
                   {r.sets.map((st, j) => (
-                    <span key={j} className="history-set">
+                    <span key={j} className={st.compromised ? 'history-set compromised' : 'history-set'}>
                       {st.weight}×{st.reps}
                     </span>
                   ))}
@@ -442,12 +442,15 @@ function ExerciseCard({
   const strLogged = bestEstimated1RM(forceSets, true);
   const strPlanned = plannedStrength(forceSets, forcePh, phReps);
 
+  // The check cycles not done, done, done with compromised form, and back.
   // Checking a set fills blanks from the placeholders (marked auto so they
   // light up as "used"); unchecking reverts those auto-filled values back to
   // placeholders, but keeps anything that was typed manually.
   function toggleDone(i: number, s: SetEntry) {
-    if (s.done) {
-      const patch: Partial<SetEntry> = { done: false };
+    if (s.done && !s.compromised) {
+      onChange(i, { compromised: true });
+    } else if (s.done) {
+      const patch: Partial<SetEntry> = { done: false, compromised: false };
       if (s.autoWeight) {
         patch.weight = 0;
         patch.autoWeight = false;
@@ -560,7 +563,7 @@ function ExerciseCard({
         <span />
       </div>
       {ex.sets.map((s, i) => (
-        <div key={i} className={`set-row ${s.done ? 'done' : ''}`}>
+        <div key={i} className={`set-row ${s.done ? 'done' : ''} ${s.compromised ? 'compromised' : ''}`}>
           <span className="set-num">{i + 1}</span>
           <NumField
             inputMode="decimal"
@@ -575,9 +578,15 @@ function ExerciseCard({
             onValue={(n) => onChange(i, { reps: n, autoReps: false })}
           />
           <button
-            className={`check ${s.done ? 'on' : ''}`}
+            className={`check ${s.done ? 'on' : ''} ${s.compromised ? 'compromised' : ''}`}
             onClick={() => toggleDone(i, s)}
-            aria-label="Mark set done"
+            aria-label={
+              !s.done
+                ? 'Mark set done'
+                : s.compromised
+                  ? 'Mark set not done'
+                  : 'Mark set done with compromised form'
+            }
           >
             {/* Drawn rather than set as ✓, so it carries the same weight and
                 flat ends as the X beside it instead of the font's tick. */}
@@ -588,7 +597,14 @@ function ExerciseCard({
               strokeWidth="2.2"
               aria-hidden="true"
             >
-              <path d="M5 12.5l5 5L19 6.5" />
+              {s.compromised ? (
+                <>
+                  <path d="M12 4.5v10" />
+                  <circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none" />
+                </>
+              ) : (
+                <path d="M5 12.5l5 5L19 6.5" />
+              )}
             </svg>
           </button>
           <button className="set-remove" onClick={() => onRemoveSet(i)} aria-label="Remove set">

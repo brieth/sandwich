@@ -155,7 +155,7 @@ export function HistoryView() {
                       {e.sets.map((st, j) => (
                         <button
                           key={j}
-                          className="history-set"
+                          className={st.compromised ? 'history-set compromised' : 'history-set'}
                           onClick={() => setEditing({ sessionId: s.id, exIdx: i, setIdx: j })}
                         >
                           {st.weight}×{st.reps}
