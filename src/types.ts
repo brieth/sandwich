@@ -100,11 +100,6 @@ export interface Station {
   name: string;
   /** The units this stack is marked in. Governs the label you type against. */
   unit: WeightUnit;
-  /**
-   * Offered to barbell exercises in place of cable ones, for plate-loaded
-   * stations such as a Smith machine. Unset means a cable or machine station.
-   */
-  forBarbell?: boolean;
   /** Newest last. Empty means uncalibrated, so only the unit conversion applies. */
   calibrations: Calibration[];
 }

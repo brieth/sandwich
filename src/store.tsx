@@ -57,7 +57,6 @@ function migrateStation(raw: unknown): Station {
     id: s.id!,
     name: s.name ?? 'Station',
     unit: s.unit ?? 'lb',
-    ...(s.forBarbell ? { forBarbell: true } : {}),
     // Rounding to a clean pulley ratio is a property of how a fit is read, not
     // of when it was entered, so it applies to everything already on record.
     // Derived from the stored samples, so nothing measured is lost.
