@@ -31,6 +31,9 @@ const MUSCLE: Record<string, MuscleGroup> = {
   'close-grip-lat-pulldown': 'Back',
   'lat-pulldown': 'Back',
   'wide-grip-lat-pulldown': 'Back',
+  'cable-wide-grip-row': 'Back',
+  'cable-mid-grip-row': 'Back',
+  'cable-row': 'Back', // the close grip row
   'cable-single-arm-high-row': 'Back',
   'cable-single-arm-mid-row': 'Back',
   'cable-single-arm-low-row': 'Back',
@@ -64,12 +67,10 @@ const MUSCLE: Record<string, MuscleGroup> = {
   // Retired exercises. These no longer count toward any tally (see credit()),
   // but the mappings stay so their names and grouping resolve in History.
   'v-bar-pulldown': 'Back',
-  'cable-row': 'Back',
   'reverse-grip-pull-down': 'Back',
   'shotgun-row': 'Back',
   'machine-lying-hamstring-curl': 'Legs',
   'barbell-close-grip-bench-press': 'Chest',
-  'cable-wide-grip-row': 'Back',
   'cable-straight-arm-pulldown': 'Back',
   'cable-front-raise': 'Delts',
   'dumbbell-lateral-raise': 'Delts',
@@ -114,17 +115,18 @@ const SECONDARY: Record<string, MuscleGroup[]> = {
   'close-grip-lat-pulldown': ['Biceps'],
   'lat-pulldown': ['Biceps'],
   'wide-grip-lat-pulldown': ['Biceps'],
+  'cable-wide-grip-row': ['Biceps', 'Delts'],
+  'cable-mid-grip-row': ['Biceps', 'Delts'],
+  'cable-row': ['Biceps', 'Delts'],
   'cable-single-arm-high-row': ['Biceps', 'Delts'],
   'cable-single-arm-mid-row': ['Biceps', 'Delts'],
   'cable-single-arm-low-row': ['Biceps', 'Delts'],
   // retired exercises, kept for older logged sessions
   'barbell-close-grip-bench-press': ['Triceps', 'Delts'],
-  'cable-wide-grip-row': ['Biceps', 'Delts'],
   // no biceps: the elbow never flexes, which is the point of it
   'cable-straight-arm-pulldown': [],
   'v-bar-pulldown': ['Biceps'],
   'reverse-grip-pull-down': ['Biceps'],
-  'cable-row': ['Biceps', 'Delts'],
   'shotgun-row': ['Biceps', 'Delts'],
 };
 

@@ -217,29 +217,34 @@ const HIGH_STANCE: Stance = { floor: 80, front: 40, back: -60, backHeel: 25 };
 const HIGH_PULLEY: V3 = [0, HIGH_STANCE.floor - 155, -100];
 
 /*
- * Low: a short straight bar with the hands 26 apart, the pulley 15 off the
- * floor and 140 behind the hips, so the back heel is 114 in front of it. A 15
- * degree hinge.
+ * Low: a short straight bar with the hands 26 apart, the pulley 45 off the
+ * floor, about knee height, and 110 behind the hips, so the back heel is 84
+ * in front of it. A 15 degree hinge. The pulley sits at knee height so the
+ * bar starts near the hands, which makes it easier to get behind the head.
  *
  * Here the cable passes behind the head at lockout, and whatever brings it
  * closer to the head loads the stretch more and the finish less. Stretch /
- * peak at t = 0.5 / finish, and the cable's clearance of the head at lockout:
+ * peak at t = 0.5 / finish, and the cable's clearance of the head at lockout,
+ * measured with the pulley 15 off the floor and 140 behind the hips, where
+ * this figure first stood:
  *
- *   as drawn: 31 / 100 / 38 (5.0 clear)
+ *   pulley 15 off the floor, 140 behind: 31 / 100 / 38 (5.0 clear)
  *   hips 110 in front of the pulley: 41 / 99 / 30 (0.9)
  *        125: 36 / 99 / 34 (3.0)   155: 26 / 100 / 42 (6.7)
  *   lean 5: 18 / 100 / 47 (9.3)   10: 24 / 100 / 43 (7.2)
  *        20: 37 / 99 / 33 (2.7)   25: 42 / 99 / 29 (0.5)
  *   pulley raised to 45 off the floor: 19 / 100 / 46 (8.7), or
- *        31 / 100 / 38 (4.8) with the hips moved 30 closer
+ *        31 / 100 / 38 (4.8) with the hips moved 30 closer, as drawn
  *   hands 30 apart: 33 / 100 / 33 (3.4)
  *
  * At 125, where the hips first stood, the cable cleared the head by 3, 2 to
- * 3 px in the app, and read as touching. 140 leaves a visible gap and keeps
- * the stretch at about a third of the peak (31) and the finish a little over
- * a third (38).
+ * 3 px in the app, and read as touching. 140 left a visible gap and kept the
+ * stretch at about a third of the peak (31) and the finish a little over a
+ * third (38). Raised to knee height, the pulley keeps those shares with the
+ * hips 30 closer, and the cable clears the head by 4.8 (re-measured: 9.4 at
+ * the stretch, 10.2 at t = 0.9).
  */
-const LOW_PULLEY: V3 = [0, FLOOR - 15, -140];
+const LOW_PULLEY: V3 = [0, FLOOR - 45, -110];
 
 /*
  * The low figure's Back view, swung 15 degrees toward the person's left.
@@ -304,10 +309,10 @@ export const group: Group = {
     overheadExtLow: {
       reach: 'Elbows fully bent with the bar behind your head and your upper arms up beside your ears.',
       points: [
-        ['Setup', 'Set the pulley at the bottom and clip a short straight bar to it. Hold the bar about a hand\'s width in from each end. Face away with your hips a little under two steps in front of the pulley, feet staggered, and lean forward about 15 degrees from the hips with your back flat.'],
+        ['Setup', 'Set the pulley at about knee height and clip a short straight bar to it. Hold the bar about a hand\'s width in from each end. Face away with your hips about one and a half steps in front of the pulley, feet staggered, and lean forward about 15 degrees from the hips with your back flat. With the pulley at knee height, the bar starts near your hands, which makes it easier to get behind your head.'],
         ['Stretch', 'With your upper arms up beside your head, lower the bar behind your head until your elbows are fully bent. The long head of the triceps is longest here. Maeo and colleagues found more triceps growth from overhead extensions than from pushdowns.'],
         ['Extend', 'Straighten your elbows, moving only at the elbows. Keep your upper arms still and your elbows a little narrower than your shoulders.'],
-        ['Easier start', 'Raising the pulley to about knee height makes it easier to get the bar behind your head. If you do, stand a little under half a step closer to keep the stretch loaded.'],
+        ['Distance', 'Stay about one and a half steps from the pulley. Farther back makes the stretch lighter.'],
         ['Avoid', 'Letting your elbows drift forward, which lowers your upper arms and shortens the long head. Leaning forward much more than 15 degrees, which brings the cable into the back of your head.'],
       ],
     },

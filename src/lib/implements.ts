@@ -15,6 +15,8 @@ export type Implement =
   | 'cambered' // the EZ curl bend
   | 'rope'
   | 'handle' // single D-handle / stirrup
+  | 'handles' // two D-handles on one carabiner
+  | 'vhandle' // close-grip V handle, two parallel grips
   // Bare carabiner, no attachment. Nothing is assigned to it. Kept because 3A
   // has gone back and forth between this and the D handle more than once.
   | 'clip'
@@ -29,6 +31,10 @@ const IMPLEMENT: Record<string, Implement> = {
   'close-grip-lat-pulldown': 'latbar',
   'lat-pulldown': 'latbar',
   'wide-grip-lat-pulldown': 'latbar',
+  // Seated rows: the lat bar, two D-handles on one clip, the V handle
+  'cable-wide-grip-row': 'latbar',
+  'cable-mid-grip-row': 'handles',
+  'cable-row': 'vhandle', // the close grip row
   // Single D-handle
   'cable-single-arm-high-row': 'handle',
   'cable-single-arm-mid-row': 'handle',
@@ -63,7 +69,6 @@ const IMPLEMENT: Record<string, Implement> = {
   'machine-hip-adductor': 'machine',
   // Retired, so History still shows an icon
   'barbell-close-grip-bench-press': 'barbell',
-  'cable-wide-grip-row': 'latbar',
   'cable-straight-arm-pulldown': 'straight',
   'cable-front-raise': 'straight',
   'cable-underhand-tricep-pushdown': 'straight',
@@ -71,7 +76,6 @@ const IMPLEMENT: Record<string, Implement> = {
   'cable-single-arm-reverse-curl': 'handle',
   'cable-overhead-bicep-curl': 'handle',
   'cable-rear-delt-fly': 'handle',
-  'cable-row': 'straight',
   'v-bar-pulldown': 'latbar',
   'reverse-grip-pull-down': 'latbar',
   'shotgun-row': 'handle',
@@ -86,6 +90,8 @@ export const IMPLEMENT_LABELS: Record<Implement, string> = {
   cambered: 'Cambered',
   rope: 'Rope',
   handle: 'Handle',
+  handles: 'Two handles',
+  vhandle: 'V handle',
   clip: 'No attachment',
   machine: 'Machine',
 };

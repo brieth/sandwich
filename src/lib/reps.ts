@@ -27,19 +27,20 @@ const CATEGORY: Record<string, Category> = {
   'barbell-bench-press': 'compound',
   'barbell-decline-bench-press': 'compound',
   'machine-leg-press': 'compound',
-  // pulls — pulldowns (width) and single-arm cable rows (thickness)
+  // pulls — pulldowns and seated cable rows, each in three grip widths
   'close-grip-lat-pulldown': 'pull',
   'lat-pulldown': 'pull',
   'wide-grip-lat-pulldown': 'pull',
+  'cable-wide-grip-row': 'pull',
+  'cable-mid-grip-row': 'pull',
+  'cable-row': 'pull', // the close grip row
+  // retired, kept so older history keeps sensible rep targets
   'cable-single-arm-high-row': 'pull',
   'cable-single-arm-mid-row': 'pull',
   'cable-single-arm-low-row': 'pull',
-  // retired, kept so older history keeps sensible rep targets
   'barbell-close-grip-bench-press': 'compound',
-  'cable-wide-grip-row': 'pull',
   'v-bar-pulldown': 'pull',
   'reverse-grip-pull-down': 'pull',
-  'cable-row': 'pull',
   'shotgun-row': 'pull',
 };
 

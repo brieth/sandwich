@@ -21,6 +21,16 @@ interface RoutineDef {
  *  - Barbell instead of Smith machine.
  *  - A leg-menu slot in the middle of every workout, an ab-menu slot at the end.
  */
+/*
+ * Every day pairs a compound press or fly with a pulldown or row, the two
+ * varied the same way through the cycle: the bench angle and the fly height,
+ * the pulldown and row grip width. The rows' order runs opposite to the
+ * pulldowns', so the lats and upper back alternate from day to day.
+ *
+ * The arm slot repeats three two-arm pairs twice per cycle. Each tricep pair
+ * lands once on a press day and once on a fly day, so the press's tricep work
+ * is spread across the cycle.
+ */
 const ROUTINE_DEFS: RoutineDef[] = [
   {
     id: '1a',
@@ -29,8 +39,8 @@ const ROUTINE_DEFS: RoutineDef[] = [
       ['barbell-incline-bench-press', 'Barbell Incline Bench Press'],
       ['close-grip-lat-pulldown', 'Close Grip Lat Pulldown'],
       ['machine-leg-press', 'Machine Leg Press'],
-      ['cable-behind-the-back-bicep-curl', 'Cable Behind the Back Bicep Curl'],
-      ['cable-behind-the-back-lateral-raise', 'Cable Behind the Back Lateral Raise'],
+      ['cable-bicep-curl', 'Cable Bicep Curl'],
+      ['cable-upright-row', 'Cable Upright Row'],
     ],
   },
   {
@@ -38,9 +48,9 @@ const ROUTINE_DEFS: RoutineDef[] = [
     name: '1B',
     exercises: [
       ['cable-high-crossover-fly', 'Cable High Crossover Fly'],
-      ['cable-single-arm-high-row', 'Cable High Row'],
+      ['cable-wide-grip-row', 'Cable Wide Grip Row'],
       ['machine-leg-curl', 'Machine Leg Curl'],
-      ['cable-high-overhead-tricep-extension', 'Cable High Overhead Tricep Extension'],
+      ['cable-low-overhead-tricep-extension', 'Cable Low Overhead Tricep Extension'],
       ['cable-face-pull', 'Cable Face Pull'],
     ],
   },
@@ -51,15 +61,8 @@ const ROUTINE_DEFS: RoutineDef[] = [
       ['barbell-bench-press', 'Barbell Bench Press'],
       ['lat-pulldown', 'Lat Pulldown'],
       ['machine-leg-press', 'Machine Leg Press'],
-      // The bicep pair sits here, and the tricep pair on 2B, because the
-      // barbell press is itself a tricep exercise. Keeping the tricep
-      // isolation off the three press days spreads the real daily load: no
-      // muscle group ever drops to zero and the worst peak-to-trough across a
-      // cycle is 3.0 effective sets. Swapping these two with 2B's looks better
-      // if you count only isolation slots and is worse once the press counts,
-      // because it puts triceps at 4.5 on 2A, 0 on 2B and 4.5 on 3A.
-      ['cable-bicep-curl', 'Cable Bicep Curl'],
-      ['cable-upright-row', 'Cable Upright Row'],
+      ['cable-tricep-pushdown', 'Cable Tricep Pushdown'],
+      ['cable-hammer-curl', 'Cable Hammer Curl'],
     ],
   },
   {
@@ -67,10 +70,10 @@ const ROUTINE_DEFS: RoutineDef[] = [
     name: '2B',
     exercises: [
       ['cable-mid-crossover-fly', 'Cable Mid Crossover Fly'],
-      ['cable-single-arm-mid-row', 'Cable Mid Row'],
+      ['cable-mid-grip-row', 'Cable Mid Grip Row'],
       ['machine-leg-curl', 'Machine Leg Curl'],
-      ['cable-tricep-pushdown', 'Cable Tricep Pushdown'],
-      ['cable-hammer-curl', 'Cable Hammer Curl'],
+      ['cable-bicep-curl', 'Cable Bicep Curl'],
+      ['cable-upright-row', 'Cable Upright Row'],
     ],
   },
   {
@@ -80,10 +83,8 @@ const ROUTINE_DEFS: RoutineDef[] = [
       ['barbell-decline-bench-press', 'Barbell Decline Bench Press'],
       ['wide-grip-lat-pulldown', 'Wide Grip Lat Pulldown'],
       ['machine-leg-press', 'Machine Leg Press'],
-      // Renamed, not re-ided: the single-arm pushdown this slot briefly held was
-      // never logged, and both are the same setup worked one arm at a time.
-      ['cable-single-arm-underhand-tricep-pushdown', 'Cable Cross Body Tricep Extension'],
-      ['cable-single-arm-rear-delt-fly', 'Cable Rear Delt Fly'],
+      ['cable-low-overhead-tricep-extension', 'Cable Low Overhead Tricep Extension'],
+      ['cable-face-pull', 'Cable Face Pull'],
     ],
   },
   {
@@ -91,22 +92,12 @@ const ROUTINE_DEFS: RoutineDef[] = [
     name: '3B',
     exercises: [
       ['cable-low-crossover-fly', 'Cable Low Crossover Fly'],
-      ['cable-single-arm-low-row', 'Cable Low Row'],
+      // Renamed, not re-ided, so the "Cable Row" sessions already logged on
+      // the row station carry over as this row's history.
+      ['cable-row', 'Cable Close Grip Row'],
       ['machine-leg-curl', 'Machine Leg Curl'],
-      // Two-arm on the straight bar, which is where these started.
-      //
-      // A D handle frees the wrist, but a reverse curl needs a fixed pronated
-      // grip and only a bar gives one. Both exercises in a slot share an
-      // attachment, so the curl decides it. Cambered was tried on both and
-      // felt worse than straight.
-      //
-      // What is actually awkward is not the extension, it is getting the bar
-      // from the floor to behind the head and controlling it back down at
-      // failure. That is a setup problem rather than an exercise problem, and
-      // the levers for it are in the gym: raise the pulley off the floor, or
-      // kneel, so the bar starts near where the hands already are.
-      ['cable-low-overhead-tricep-extension', 'Cable Low Overhead Tricep Extension'],
-      ['cable-reverse-curl', 'Cable Reverse Curl'],
+      ['cable-tricep-pushdown', 'Cable Tricep Pushdown'],
+      ['cable-hammer-curl', 'Cable Hammer Curl'],
     ],
   },
 ];

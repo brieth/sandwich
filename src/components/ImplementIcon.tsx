@@ -92,6 +92,23 @@ const PATHS: Record<Implement, (maskId: string) => JSX.Element> = {
       <path d="M6 19.5v-3a6 6 0 0 1 12 0v3" />
     </>
   ),
+  // two small Ds hanging from one ring, for the mid grip row
+  handles: () => (
+    <>
+      <circle cx="12" cy="6.5" r="2" />
+      <path d="M12 8.5l-4 4.5M12 8.5l4 4.5" />
+      <path d="M4.5 19.5h7M12.5 19.5h7" />
+      <path d="M4.5 19.5v-2a3.5 3.5 0 0 1 7 0v2M12.5 19.5v-2a3.5 3.5 0 0 1 7 0v2" />
+    </>
+  ),
+  // the V: one stem splitting to two short upright grips
+  vhandle: () => (
+    <>
+      <circle cx="12" cy="6.5" r="2" />
+      <path d="M12 8.5V10.5l-4 5M12 10.5l4 5" />
+      <path d="M8 15.5v4M16 15.5v4" />
+    </>
+  ),
   /*
    * Nothing clipped on: the bare cable ending in the ring the others hang from.
    * It is the straight bar with the bar taken off and flipped, so the ring sits
