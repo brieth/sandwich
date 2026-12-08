@@ -111,10 +111,11 @@ function isBuiltinStation(id: string): boolean {
 /**
  * The stations worth offering for one exercise.
  *
- * The two sets don't mix: a barbell lift can only happen on a barbell, and a
- * calibrated cable station describes a machine no barbell lift is performed on.
- * A station already tagged on the exercise is always kept, so changing which
- * exercise a logged slot holds can't strand its station outside the list.
+ * The two sets don't mix: a barbell lift is offered the built-in barbells and
+ * any station marked for barbell lifts, such as a Smith machine, and a cable
+ * exercise is offered the rest. A station already tagged on the exercise is
+ * always kept, so changing which exercise a logged slot holds can't strand its
+ * station outside the list.
  */
 export function stationsFor(
   exerciseId: string,
@@ -122,7 +123,7 @@ export function stationsFor(
   selectedId?: string,
 ): Station[] {
   const barbell = isBarbellExercise(exerciseId);
-  const list = stations.filter((s) => isBuiltinStation(s.id) === barbell);
+  const list = stations.filter((s) => (isBuiltinStation(s.id) || !!s.forBarbell) === barbell);
   const current = selectedId ? stations.find((s) => s.id === selectedId) : undefined;
   if (current && !list.includes(current)) list.push(current);
   return list;

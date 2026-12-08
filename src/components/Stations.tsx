@@ -95,8 +95,12 @@ export function Stations() {
   /** What the muted second line under a station's name says. */
   const summary = (s: Station): string => {
     const latest = latestCalibration(s);
-    if (latest) return equation(latest, s.unit);
-    return s.unit === 'kg' ? 'Uncalibrated, converted as kilos' : 'Uncalibrated';
+    const fit = latest
+      ? equation(latest, s.unit)
+      : s.unit === 'kg'
+        ? 'Uncalibrated, converted as kilos'
+        : 'Uncalibrated';
+    return s.forBarbell ? `For barbell exercises. ${fit}` : fit;
   };
 
   // Re-read the station being edited from the store so calibration edits show
@@ -113,7 +117,8 @@ export function Stations() {
         The same number on two different cable stacks is not the same resistance. Calibrating a
         station converts every weight logged there into real force, so history stays comparable
         across machines. Exercises with no station are treated as already converted, so you only
-        need to calibrate machines you want to compare.
+        need to calibrate machines you want to compare. A station set for barbell exercises, such
+        as a Smith machine, is offered on the bench presses in place of the cable ones.
       </p>
 
       {/* The built-in barbells aren't listed: nothing about them is editable,
@@ -179,6 +184,7 @@ function StationForm({
   const { addStation, updateStation, saveCalibration, deleteCalibration } = useStore();
   const [name, setName] = useState(station?.name ?? '');
   const [unit, setUnit] = useState<WeightUnit>(station?.unit ?? 'lb');
+  const [forBarbell, setForBarbell] = useState(station?.forBarbell ?? false);
   const [measuring, setMeasuring] = useState<Calibration | 'new' | null>(null);
   useBackToClose(measuring !== null, () => setMeasuring(null));
 
@@ -189,8 +195,10 @@ function StationForm({
 
   function commit() {
     if (!name.trim()) return;
-    if (station) updateStation(station.id, { name: name.trim(), unit });
-    else onCreated(addStation({ name: name.trim(), unit }));
+    // Stored only when set, so cable stations keep their original shape.
+    const use = forBarbell ? { forBarbell: true } : { forBarbell: undefined };
+    if (station) updateStation(station.id, { name: name.trim(), unit, ...use });
+    else onCreated(addStation({ name: name.trim(), unit, ...use }));
   }
 
   if (measuring && station) {
@@ -228,6 +236,18 @@ function StationForm({
                 {u}
               </button>
             ))}
+          </div>
+        </div>
+
+        <div className="station-field">
+          <span className="set-edit-label">Used for</span>
+          <div className="metric-toggle unit-toggle">
+            <button className={forBarbell ? '' : 'active'} onClick={() => setForBarbell(false)}>
+              Cable
+            </button>
+            <button className={forBarbell ? 'active' : ''} onClick={() => setForBarbell(true)}>
+              Barbell
+            </button>
           </div>
         </div>
 
