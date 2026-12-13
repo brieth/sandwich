@@ -53,7 +53,7 @@ The person is 178 cm. These setups are what the user does; draw exactly these.
 | cable-single-arm-mid-row | Cable Mid Row (retired) | Standing staggered, one arm | D handle |
 | cable-single-arm-low-row | Cable Low Row (retired) | Standing staggered, low pulley, one arm | D handle |
 | cable-high-overhead-tricep-extension | Cable High Overhead Tricep Extension | Standing staggered, facing away from the pulley | rope |
-| cable-low-overhead-tricep-extension | Cable Low Overhead Tricep Extension | Standing staggered, facing away from a pulley at knee height | straight bar |
+| cable-low-overhead-tricep-extension | Cable Overhead Tricep Extension | Standing staggered, facing away from a pulley at knee height | straight bar |
 | cable-tricep-pushdown | Cable Tricep Pushdown | Standing, facing a high pulley | rope |
 | cable-single-arm-underhand-tricep-pushdown | Cable Cross Body Tricep Extension | Mid pulley; the cable crosses in front of the body and the arm extends out to the side | D handle |
 | cable-bicep-curl | Cable Bicep Curl | Standing, facing a low pulley | cambered bar |
