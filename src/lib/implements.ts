@@ -52,6 +52,7 @@ const IMPLEMENT: Record<string, Implement> = {
   // Rope
   'cable-face-pull': 'rope',
   'cable-high-overhead-tricep-extension': 'rope',
+  'cable-low-overhead-tricep-extension': 'rope',
   'cable-tricep-pushdown': 'rope',
   'cable-crunch': 'rope',
   'cable-hammer-curl': 'rope',
@@ -59,7 +60,6 @@ const IMPLEMENT: Record<string, Implement> = {
   'cable-bicep-curl': 'cambered',
   'cable-upright-row': 'cambered',
   // Straight bar
-  'cable-low-overhead-tricep-extension': 'straight',
   'cable-reverse-curl': 'straight',
   // Machines: fixed grips
   'machine-leg-press': 'machine',

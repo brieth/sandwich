@@ -32,8 +32,18 @@ const FP_STAGGER = 15;
 /*
  * Lean back from the hips, degrees, held the whole rep.
  *
- * The pulley is 105 above the hips, 196 off the floor against a head top at
- * 177, and 150 in front of the hips, about two steps. Tried with the arm path
+ * The pulley is at the top of the column, 114 above the hips and 205 off the
+ * floor, where the pushdown has it, so the two share it, and 85 in front of
+ * the hips, about one step. The arm path is set against the torso, so
+ * leaning back 20 puts the arms on the cable at full reach as leaning 10 did
+ * two steps back: the elbow bends 10 there, the rope's moment arm at t = 0,
+ * 0.25, 0.5 and 0.75 is 40.1, 41.7, 34.4 and 20.2 against 40.1, 42.2, 34.5
+ * and 20.2 before, and the wrapped rear delt and middle trap proxies read
+ * the same. At 25 the hip extends 28, past the check's 25.
+ *
+ * The figure first stood with the pulley 105 above the hips, 196 off the
+ * floor against a head top at 177, and 150 in front of the hips, about two
+ * steps, leaning back 10. Tried with the arm path
  * of FP_KEYS, which starts with the upper arm 10 above level against the
  * torso, and the hands on the line from the shoulders to the pulley: elbow
  * bend at full reach, and the elbow's distance above (+) or below (-) the
@@ -57,8 +67,8 @@ const FP_STAGGER = 15;
  * the cable runs flatter than the upper arm and the elbow bends upward; 200
  * back also draws the person smaller.
  */
-const FP_LEAN = 10;
-const FP_PULLEY: V3 = [0, -105, 150];
+const FP_LEAN = 20;
+const FP_PULLEY: V3 = [0, -114, 85];
 
 /*
  * Right arm in the body frame through the rep: the upper arm's heading and
@@ -371,7 +381,7 @@ export const group: Group = {
     facePull: {
       reach: 'Arms reaching nearly straight toward the pulley at the start, hands spread on the rope, with the shoulder blades drawn forward and apart.',
       points: [
-        ['Setup', 'Set the pulley a little above head height and clip a rope to it. Stand facing it with your hips about two steps away and your feet staggered, and lean back about 10 degrees from the hips. Hold that lean for the whole set.'],
+        ['Setup', 'Set the pulley at the top and clip a rope to it. Stand facing it with your hips about one step away and your feet staggered, and lean back about 20 degrees from the hips. Hold that lean for the whole set.'],
         ['Stretch', 'Let the rope pull your arms forward until your elbows are nearly straight and your shoulder blades spread apart. The rear delts and middle traps are longest here.'],
         ['Spread', 'Keep the rope ends pulled apart, with your hands about shoulder width apart at the stretch. With your hands close together, the rope pulls along your arms and the rear delts carry much less load.'],
         ['Pull', 'Pull toward your face with your elbows wide and about level with your chin, spreading the rope as it comes in. Finish with your hands beside your head, above your elbows, and your elbows behind your shoulders.'],

@@ -27,7 +27,10 @@ interface RoutineDef {
  * the pulldown and row grip width. The rows' order runs opposite to the
  * pulldowns', so the lats and upper back alternate from day to day.
  *
- * The arm slot repeats three two-arm pairs twice per cycle. Each tricep pair
+ * The arm slot repeats three two-arm pairs twice per cycle, each pair on one
+ * attachment and one pulley position: the curl and upright row on the bar at
+ * the bottom, the overhead extension and hammer curl on the rope at the
+ * bottom, the pushdown and face pull on the rope at the top. Each tricep pair
  * lands once on a press day and once on a fly day, so the press's tricep work
  * is spread across the cycle.
  */
@@ -51,7 +54,7 @@ const ROUTINE_DEFS: RoutineDef[] = [
       ['cable-wide-grip-row', 'Cable Wide Grip Row'],
       ['machine-leg-curl', 'Machine Leg Curl'],
       ['cable-low-overhead-tricep-extension', 'Cable Overhead Tricep Extension'],
-      ['cable-face-pull', 'Cable Face Pull'],
+      ['cable-hammer-curl', 'Cable Hammer Curl'],
     ],
   },
   {
@@ -62,7 +65,7 @@ const ROUTINE_DEFS: RoutineDef[] = [
       ['lat-pulldown', 'Lat Pulldown'],
       ['machine-leg-press', 'Machine Leg Press'],
       ['cable-tricep-pushdown', 'Cable Tricep Pushdown'],
-      ['cable-hammer-curl', 'Cable Hammer Curl'],
+      ['cable-face-pull', 'Cable Face Pull'],
     ],
   },
   {
@@ -84,7 +87,7 @@ const ROUTINE_DEFS: RoutineDef[] = [
       ['wide-grip-lat-pulldown', 'Wide Grip Lat Pulldown'],
       ['machine-leg-press', 'Machine Leg Press'],
       ['cable-low-overhead-tricep-extension', 'Cable Overhead Tricep Extension'],
-      ['cable-face-pull', 'Cable Face Pull'],
+      ['cable-hammer-curl', 'Cable Hammer Curl'],
     ],
   },
   {
@@ -97,7 +100,7 @@ const ROUTINE_DEFS: RoutineDef[] = [
       ['cable-row', 'Cable Close Grip Row'],
       ['machine-leg-curl', 'Machine Leg Curl'],
       ['cable-tricep-pushdown', 'Cable Tricep Pushdown'],
-      ['cable-hammer-curl', 'Cable Hammer Curl'],
+      ['cable-face-pull', 'Cable Face Pull'],
     ],
   },
 ];

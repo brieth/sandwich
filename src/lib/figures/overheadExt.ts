@@ -217,34 +217,30 @@ const HIGH_STANCE: Stance = { floor: 80, front: 40, back: -60, backHeel: 25 };
 const HIGH_PULLEY: V3 = [0, HIGH_STANCE.floor - 155, -100];
 
 /*
- * Low: a short straight bar with the hands 26 apart, the pulley 45 off the
- * floor, about knee height, and 110 behind the hips, so the back heel is 84
- * in front of it. A 15 degree hinge. The pulley sits at knee height so the
- * bar starts near the hands, which makes it easier to get behind the head.
+ * Low: a rope with the hands 30 apart at the stretch and 28 at lockout, the
+ * pulley at the bottom, 15 off the floor, and 100 behind the hips, standing
+ * upright in the staggered stance. The pulley is at the bottom so the hammer
+ * curl, which shares the rope in this slot, keeps its pulley: at knee height
+ * the cable pulls the curl's hands forward at the bottom and helps the curl,
+ * 12.3 of moment arm at the stretch against 5.4 from the bottom.
  *
- * Here the cable passes behind the head at lockout, and whatever brings it
- * closer to the head loads the stretch more and the finish less. Stretch /
- * peak at t = 0.5 / finish, and the cable's clearance of the head at lockout,
- * measured with the pulley 15 off the floor and 140 behind the hips, where
- * this figure first stood:
+ * Here the cable passes behind the head at lockout. Standing closer or
+ * leaning forward loads the stretch more and brings the cable toward the
+ * back of the head; leaning less moves the head away from it. Stretch / peak
+ * at t = 0.5 / finish, and the cable's clearance of the head at lockout:
  *
- *   pulley 15 off the floor, 140 behind: 31 / 100 / 38 (5.0 clear)
- *   hips 110 in front of the pulley: 41 / 99 / 30 (0.9)
- *        125: 36 / 99 / 34 (3.0)   155: 26 / 100 / 42 (6.7)
- *   lean 5: 18 / 100 / 47 (9.3)   10: 24 / 100 / 43 (7.2)
- *        20: 37 / 99 / 33 (2.7)   25: 42 / 99 / 29 (0.5)
- *   pulley raised to 45 off the floor: 19 / 100 / 46 (8.7), or
- *        31 / 100 / 38 (4.8) with the hips moved 30 closer, as drawn
- *   hands 30 apart: 33 / 100 / 33 (3.4)
+ *   hips 100, upright: 27 / 87 / 33 (4.9 clear), as drawn
+ *   hips 85, upright: 33 / 86 / 28 (2.2)   lean 5: 38 / 85 / 24 (0.3)
+ *   hips 100, lean 5: 32 / 86 / 29 (2.9)
+ *   hips 115, upright: 21 / 87 / 37 (7.4)   130: 15 / 87 / 41 (9.6)
+ *   pulley at knee height, 45 off the floor, hips 85, upright:
+ *        26 / 87 / 33 (5.3)
  *
- * At 125, where the hips first stood, the cable cleared the head by 3, 2 to
- * 3 px in the app, and read as touching. 140 left a visible gap and kept the
- * stretch at about a third of the peak (31) and the finish a little over a
- * third (38). Raised to knee height, the pulley keeps those shares with the
- * hips 30 closer, and the cable clears the head by 4.8 (re-measured: 9.4 at
- * the stretch, 10.2 at t = 0.9).
+ * The rope's strands pull each hand partly in toward the knot, which the
+ * share leaves out; the peak reads 87 where a straight bar read 100. A cable
+ * that clears the head by 3 or less read as touching in the app.
  */
-const LOW_PULLEY: V3 = [0, FLOOR - 45, -110];
+const LOW_PULLEY: V3 = [0, FLOOR - 15, -100];
 
 /*
  * The low figure's Back view, swung 15 degrees toward the person's left.
@@ -280,17 +276,17 @@ export const group: Group = {
     ),
     overheadExtLow: extension(
       {
-        lean: 15,
+        lean: 0,
         armElev: 170,
         elbowX: 17,
-        handX: [13, 13],
+        handX: [15, 14],
         elbow: [140, 4],
         pulley: LOW_PULLEY,
-        kind: 'bar',
+        kind: 'rope',
       },
-      // Back: elbow width, the grip, and the bar behind the head. Side: the
-      // lean, the stance's distance from the pulley, and the cable passing
-      // behind the head at lockout.
+      // Back: elbow width, the rope, and the hands behind the head. Side: the
+      // stance's distance from the pulley and the cable passing behind the
+      // head at lockout.
       [BACK_LEFT, VIEW.side],
     ),
   },
@@ -307,13 +303,13 @@ export const group: Group = {
       ],
     },
     overheadExtLow: {
-      reach: 'Elbows fully bent with the bar behind your head and your upper arms up beside your ears.',
+      reach: 'Elbows fully bent with your hands behind your head and your upper arms up beside your ears.',
       points: [
-        ['Setup', 'Set the pulley at about knee height and clip a short straight bar to it. Hold the bar about a hand\'s width in from each end. Face away with your hips about one and a half steps in front of the pulley, feet staggered, and lean forward about 15 degrees from the hips with your back flat. With the pulley at knee height, the bar starts near your hands, which makes it easier to get behind your head.'],
-        ['Stretch', 'With your upper arms up beside your head, lower the bar behind your head until your elbows are fully bent. The long head of the triceps is longest here. Maeo and colleagues found more triceps growth from overhead extensions than from pushdowns.'],
+        ['Setup', 'Set the pulley at the bottom and clip a rope to it. Face away with your hips about one and a half steps in front of the pulley and your feet staggered. Stand upright.'],
+        ['Stretch', 'With your upper arms up beside your head, lower your hands behind your head until your elbows are fully bent. The long head of the triceps is longest here. Maeo and colleagues found more triceps growth from overhead extensions than from pushdowns.'],
         ['Extend', 'Straighten your elbows, moving only at the elbows. Keep your upper arms still and your elbows a little narrower than your shoulders.'],
-        ['Distance', 'Stay about one and a half steps from the pulley. Farther back makes the stretch lighter.'],
-        ['Avoid', 'Letting your elbows drift forward, which lowers your upper arms and shortens the long head. Leaning forward much more than 15 degrees, which brings the cable into the back of your head.'],
+        ['Distance', 'Stay about one and a half steps from the pulley. Closer in, the cable comes close to the back of your head at lockout. Farther back makes the stretch lighter.'],
+        ['Avoid', 'Letting your elbows drift forward, which lowers your upper arms and shortens the long head. Leaning forward, which brings the cable toward the back of your head.'],
       ],
     },
   },
