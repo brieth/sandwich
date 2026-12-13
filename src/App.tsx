@@ -5,14 +5,16 @@ import { HistoryView } from './components/HistoryView';
 import { ProgressView, type Metric } from './components/ProgressView';
 import { RoutinesView } from './components/RoutinesView';
 import { BodyView } from './components/BodyView';
+import { FoodView } from './components/FoodView';
 
-type Tab = 'workout' | 'history' | 'progress' | 'body' | 'routine';
+type Tab = 'workout' | 'history' | 'progress' | 'body' | 'food' | 'routine';
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'workout', label: 'Workout', icon: '🏋️' },
   { id: 'history', label: 'History', icon: '📅' },
   { id: 'progress', label: 'Progress', icon: '📈' },
   { id: 'body', label: 'Body', icon: '🧍' },
+  { id: 'food', label: 'Food', icon: '🍽️' },
   { id: 'routine', label: 'Routine', icon: '📋' },
 ];
 
@@ -38,6 +40,7 @@ function Shell() {
           />
         )}
         {tab === 'body' && <BodyView />}
+        {tab === 'food' && <FoodView />}
         {tab === 'routine' && <RoutinesView />}
       </main>
 

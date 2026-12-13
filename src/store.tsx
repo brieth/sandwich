@@ -4,6 +4,9 @@ import type {
   Calibration,
   Emphasis,
   Exercise,
+  FoodEntry,
+  FoodItem,
+  FoodTargets,
   LoggedExercise,
   Routine,
   Session,
@@ -19,6 +22,7 @@ import {
 } from './lib/onerm';
 
 import { BUILTIN_STATIONS, normalizeSessions, snapFit } from './lib/stations';
+import { DEFAULT_TARGETS, SEED_FOODS } from './lib/food';
 
 const STORAGE_KEY = 'lifts.data.v1';
 
@@ -98,6 +102,9 @@ function load(): AppData {
     sessions: [],
     activeSession: null,
     stations: [],
+    foods: SEED_FOODS,
+    foodLog: [],
+    foodTargets: DEFAULT_TARGETS,
   };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -142,6 +149,9 @@ function load(): AppData {
       activeSession,
       stations: (stored.stations ?? []).map(migrateStation),
       oneRMFormula: isFormulaId(stored.oneRMFormula) ? stored.oneRMFormula : DEFAULT_FORMULA,
+      foods: stored.foods ?? SEED_FOODS,
+      foodLog: stored.foodLog ?? [],
+      foodTargets: stored.foodTargets ?? DEFAULT_TARGETS,
     };
   } catch {
     return fresh;
@@ -186,6 +196,14 @@ interface Store {
   saveCalibration: (stationId: string, cal: Omit<Calibration, 'id'> & { id?: string }) => void;
   deleteCalibration: (stationId: string, calibrationId: string) => void;
   setOneRMFormula: (id: OneRMFormulaId) => void;
+  /** Adds a food, or edits one with the same id. */
+  saveFood: (food: Omit<FoodItem, 'id'> & { id?: string }) => void;
+  deleteFood: (id: string) => void;
+  /** Logs servings of a saved food on a food day, copying its numbers. */
+  logFood: (foodId: string, servings: number, day: string) => void;
+  updateFoodEntry: (id: string, patch: Partial<Pick<FoodEntry, 'servings'>>) => void;
+  deleteFoodEntry: (id: string) => void;
+  setFoodTargets: (t: FoodTargets) => void;
   resetAll: () => void;
   exportData: () => string;
   importData: (json: string) => boolean;
@@ -502,7 +520,59 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           activeSession: null,
           stations: [],
           oneRMFormula: DEFAULT_FORMULA,
+          foods: SEED_FOODS,
+          foodLog: [],
+          foodTargets: DEFAULT_TARGETS,
         });
+      },
+
+      saveFood(food) {
+        setData((d) => {
+          const foods = d.foods ?? [];
+          if (food.id && foods.some((f) => f.id === food.id)) {
+            return { ...d, foods: foods.map((f) => (f.id === food.id ? { ...f, ...food, id: f.id } : f)) };
+          }
+          return { ...d, foods: [...foods, { ...food, id: uid() }] };
+        });
+      },
+
+      deleteFood(id) {
+        setData((d) => ({ ...d, foods: (d.foods ?? []).filter((f) => f.id !== id) }));
+      },
+
+      logFood(foodId, servings, day) {
+        setData((d) => {
+          const f = (d.foods ?? []).find((x) => x.id === foodId);
+          if (!f || !(servings > 0)) return d;
+          const entry: FoodEntry = {
+            id: uid(),
+            day,
+            foodId: f.id,
+            name: f.name,
+            serving: f.serving,
+            kcal: f.kcal,
+            protein: f.protein,
+            carbs: f.carbs,
+            fat: f.fat,
+            servings,
+          };
+          return { ...d, foodLog: [...(d.foodLog ?? []), entry] };
+        });
+      },
+
+      updateFoodEntry(id, patch) {
+        setData((d) => ({
+          ...d,
+          foodLog: (d.foodLog ?? []).map((e) => (e.id === id ? { ...e, ...patch } : e)),
+        }));
+      },
+
+      deleteFoodEntry(id) {
+        setData((d) => ({ ...d, foodLog: (d.foodLog ?? []).filter((e) => e.id !== id) }));
+      },
+
+      setFoodTargets(t) {
+        setData((d) => ({ ...d, foodTargets: t }));
       },
 
       exportData() {
@@ -528,6 +598,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             oneRMFormula: isFormulaId(incoming.oneRMFormula)
               ? incoming.oneRMFormula
               : DEFAULT_FORMULA,
+            foods: Array.isArray(incoming.foods) ? incoming.foods : SEED_FOODS,
+            foodLog: Array.isArray(incoming.foodLog) ? incoming.foodLog : [],
+            foodTargets: incoming.foodTargets ?? DEFAULT_TARGETS,
           });
           return true;
         } catch {

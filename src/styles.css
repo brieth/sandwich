@@ -2028,3 +2028,78 @@ body {
 .seg-note {
   margin: -2px 0 10px;
 }
+
+/* ---------- Food tab ---------- */
+.food-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* Same bar as the weekly muscle panel, with a wider column for "of" amounts. */
+.food-row {
+  display: grid;
+  /* A fixed amount column, so every bar has the same length whatever the
+     number beside it. 118 fits "2,805 of 2,805 kcal" at 13px. */
+  grid-template-columns: 62px 1fr 118px;
+  align-items: center;
+  gap: 10px;
+}
+.food-amount {
+  text-align: right;
+  font-size: 13px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+/* The entry's numbers above, its servings control below, so a long food name
+   never squeezes the input at phone width. */
+.station-row:has(.food-servings) {
+  flex-wrap: wrap;
+}
+.food-servings {
+  align-items: center;
+}
+.food-servings input,
+.food-add-row input {
+  width: 64px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  text-align: center;
+}
+.food-add {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+.food-add .select {
+  margin-top: 0;
+}
+.food-add-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.food-add-row .btn {
+  margin-left: auto;
+}
+.food-macros,
+.food-targets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.food-targets {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 8px;
+}
+.food-macros input,
+.food-targets input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}

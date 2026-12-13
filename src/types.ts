@@ -107,6 +107,43 @@ export interface Station {
 /** Rep emphasis for the session; maps to a per-exercise rep target. */
 export type Emphasis = 'low' | 'medium' | 'high';
 
+/** A food as its label gives it, per serving. */
+export interface FoodItem {
+  id: ID;
+  name: string;
+  /** What one serving is, as the label says it: "1 pouch", "1 cup". */
+  serving: string;
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+}
+
+/**
+ * One food eaten on one day. The food's numbers are copied in when it's
+ * logged, so editing or deleting the food later leaves past days as eaten.
+ */
+export interface FoodEntry {
+  id: ID;
+  /** The food day, YYYY-MM-DD; see foodDay(). */
+  day: string;
+  foodId?: ID;
+  name: string;
+  serving: string;
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  servings: number;
+}
+
+/** Daily grams to aim for. Calories follow from them (see targetKcal). */
+export interface FoodTargets {
+  protein: number;
+  carbs: number;
+  fat: number;
+}
+
 export interface AppData {
   exercises: Exercise[];
   routines: Routine[];
@@ -115,4 +152,7 @@ export interface AppData {
   stations: Station[];
   /** Estimated-1RM formula every strength number is derived with. */
   oneRMFormula?: OneRMFormulaId;
+  foods?: FoodItem[];
+  foodLog?: FoodEntry[];
+  foodTargets?: FoodTargets;
 }
